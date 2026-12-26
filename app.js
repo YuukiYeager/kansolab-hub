@@ -159,6 +159,43 @@ function initMobileMenu() {
   }
 }
 
+const THEME_STORAGE_KEY = 'kansolab-theme';
+
+function initThemeToggle() {
+  const toggle = document.getElementById('theme-toggle');
+  if (!toggle) return;
+
+  const root = document.documentElement;
+  const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+
+  const applyTheme = (theme) => {
+    if (theme === 'dark') {
+      root.setAttribute('data-theme', 'dark');
+    } else {
+      root.removeAttribute('data-theme');
+    }
+    const label = theme === 'dark' ? 'Aktifkan mode terang' : 'Aktifkan mode gelap';
+    toggle.setAttribute('aria-label', label);
+    toggle.setAttribute('title', label);
+  };
+
+  const getCurrentTheme = () => (root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+
+  applyTheme(getCurrentTheme());
+
+  toggle.addEventListener('click', () => {
+    const nextTheme = getCurrentTheme() === 'dark' ? 'light' : 'dark';
+    localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
+    applyTheme(nextTheme);
+  });
+
+  mediaQuery.addEventListener('change', (event) => {
+    if (!localStorage.getItem(THEME_STORAGE_KEY)) {
+      applyTheme(event.matches ? 'dark' : 'light');
+    }
+  });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   const countEl = document.getElementById('project-count');
   const grid = document.getElementById('projects-grid');
@@ -167,4 +204,5 @@ document.addEventListener('DOMContentLoaded', () => {
   if (countEl) countEl.textContent = String(PROJECTS.length);
   if (grid && filterBar) initFilters(filterBar, grid);
   initMobileMenu();
+  initThemeToggle();
 });
