@@ -4,6 +4,21 @@ const THEME_STORAGE_KEY = 'kansolab-theme';
 
 const PROJECTS = [
   {
+    title: 'Binaqu Academy',
+    category: 'Edukasi & Ibadah',
+    description:
+      "Platform web produksi untuk kursus tahsin & belajar membaca Al-Qur'an online privat 1-on-1 dengan sistem placement test dan jadwal fleksibel — dibangun penuh secara mandiri.",
+    highlights: [
+      'Website produksi aktif dengan 4.000+ alumni peserta tahsin online.',
+      'Alur pendaftaran trial gratis, pilihan paket belajar, dan dashboard terstruktur.',
+      'Dikerjakan end-to-end secara mandiri mulai dari UI/UX hingga rilis produksi.',
+    ],
+    stack: ['Web Production', 'UI/UX', 'Solo Built'],
+    liveUrl: 'https://binaqu.com/',
+    repoUrl: '',
+    caseStudyAnchor: '#featured',
+  },
+  {
     title: 'Iqro Play',
     category: 'Edukasi & Ibadah',
     description:
@@ -131,7 +146,7 @@ const SERVICES = [
       'Struktur copy & alur pendaftaran WhatsApp',
       'SEO dasar, Open Graph, & siap rilis produksi',
     ],
-    waText: 'Halo Habib (KansoLab), saya tertarik membuat Website Lembaga / Landing Page.',
+    waText: 'Halo Hush (KansoLab), saya tertarik membuat Website Lembaga / Landing Page.',
   },
   {
     number: '02',
@@ -143,7 +158,7 @@ const SERVICES = [
       'Integrasi API atau backend Python / FastAPI',
       'Fokus kecepatan muat dan kemudahan penggunaan',
     ],
-    waText: 'Halo Habib (KansoLab), saya ingin mendiskusikan pembuatan Aplikasi Web Kustom.',
+    waText: 'Halo Hush (KansoLab), saya ingin mendiskusikan pembuatan Aplikasi Web Kustom.',
   },
   {
     number: '03',
@@ -155,7 +170,7 @@ const SERVICES = [
       'Implementasi Dark/Light mode & sistem desain',
       'Perbaikan performa muat halaman tanpa bloat',
     ],
-    waText: 'Halo Habib (KansoLab), saya ingin konsultasi Optimasi UI/UX & Redesign Website.',
+    waText: 'Halo Hush (KansoLab), saya ingin konsultasi Optimasi UI/UX & Redesign Website.',
   },
 ];
 
@@ -163,17 +178,17 @@ const FAQS = [
   {
     question: 'Apakah semua aplikasi web di KansoLab bisa digunakan gratis?',
     answer:
-      'Ya, aplikasi web di etalase Aplikasi Aktif (seperti Iqro Play, Nahwu Lab, Manasik Kit, Poly Type, My Tool Hub, dan Edit Stash) dapat langsung dibuka dan digunakan lewat browser.',
+      'Ya, seluruh aplikasi utilitas dan belajar di etalase Aplikasi Aktif (Iqro Play, Nahwu Lab, Manasik Kit, Poly Type, My Tool Hub, dan Edit Stash) dapat langsung dibuka lewat browser tanpa biaya.',
   },
   {
-    question: 'Apakah website binaqu.com benar-benar dibangun sendiri?',
+    question: 'Apakah website Binaqu Academy benar-benar dibangun sendiri?',
     answer:
-      'Betul. Meskipun Binaqu Academy beroperasi bersama tim pengajar untuk layanan kursusnya, seluruh perancangan dan pembangunan website binaqu.com saya kerjakan secara penuh dari awal hingga rilis.',
+      'Betul. Meskipun operasional pengajarannya dijalankan oleh tim Binaqu Academy, seluruh desain antarmuka, arsitektur halaman, hingga pengembangan website binaqu.com dikerjakan penuh secara mandiri.',
   },
   {
-    question: 'Bagaimana cara memesan jasa pembuatan website atau aplikasi web?',
+    question: 'Bisakah saya mengajukan request aplikasi atau website khusus?',
     answer:
-      'Cukup isi form pesan cepat di bagian Kontak atau klik tombol WhatsApp (0859-4289-5812). Ceritakan gambaran singkat kebutuhan Anda, lalu kita diskusikan ruang lingkup, estimasi waktu, dan biayanya.',
+      'Tentu. Kamu bisa memilih opsi "Request Ide Aplikasi" atau "+ Isi Sendiri" di formulir bagian Kontak, lalu tuliskan apa yang kamu butuhkan — pesan akan langsung masuk ke WhatsApp untuk dibahas.',
   },
   {
     question: 'Di mana saya bisa melihat dan membeli produk digital KansoLab?',
@@ -230,7 +245,11 @@ function createProjectCard(project, onOpenDetail) {
   const card = createElement('article', 'project-card');
 
   const topRow = createElement('div', 'project-card-top');
-  const badge = createElement('span', 'project-badge', project.category);
+  const badge = createElement('span', 'project-badge');
+  const liveDot = createElement('span', 'live-dot');
+  liveDot.setAttribute('aria-hidden', 'true');
+  badge.append(liveDot, document.createTextNode(project.category));
+
   const detailBtn = createElement('button', 'detail-trigger', 'Detail');
   detailBtn.type = 'button';
   detailBtn.setAttribute('aria-label', `Lihat detail ${project.title}`);
@@ -248,17 +267,27 @@ function createProjectCard(project, onOpenDetail) {
 
   const actions = createElement('div', 'project-actions');
 
-  const liveLink = createElement('a', 'btn btn-primary btn-sm', 'Buka App');
+  const liveLink = createElement(
+    'a',
+    'btn btn-primary btn-sm',
+    project.repoUrl ? 'Buka App \u2197' : 'Buka Web \u2197'
+  );
   liveLink.href = project.liveUrl;
   liveLink.target = '_blank';
   liveLink.rel = 'noopener noreferrer';
 
-  const repoLink = createElement('a', 'btn btn-ghost btn-sm', 'GitHub');
-  repoLink.href = project.repoUrl;
-  repoLink.target = '_blank';
-  repoLink.rel = 'noopener noreferrer';
+  let secondaryAction;
+  if (project.repoUrl) {
+    secondaryAction = createElement('a', 'btn btn-ghost btn-sm', 'GitHub');
+    secondaryAction.href = project.repoUrl;
+    secondaryAction.target = '_blank';
+    secondaryAction.rel = 'noopener noreferrer';
+  } else {
+    secondaryAction = createElement('a', 'btn btn-ghost btn-sm', 'Studi Kasus');
+    secondaryAction.href = project.caseStudyAnchor || '#featured';
+  }
 
-  actions.append(liveLink, repoLink);
+  actions.append(liveLink, secondaryAction);
   card.append(topRow, title, desc, tagList, actions);
   return card;
 }
@@ -280,7 +309,8 @@ function initProjectsSection(onOpenDetail) {
       const matchCategory = activeCategory === ALL_CATEGORY || project.category === activeCategory;
       if (!matchCategory) return false;
       if (!q) return true;
-      const haystack = `${project.title} ${project.category} ${project.description} ${project.stack.join(' ')}`.toLowerCase();
+      const haystack =
+        `${project.title} ${project.category} ${project.description} ${project.stack.join(' ')}`.toLowerCase();
       return haystack.includes(q);
     });
 
@@ -331,7 +361,7 @@ function initProjectsSection(onOpenDetail) {
 
     document.addEventListener('keydown', (event) => {
       const tag = document.activeElement ? document.activeElement.tagName : '';
-      if (event.key === '/' && tag !== 'INPUT' && tag !== 'TEXTAREA' && tag !== 'SELECT') {
+      if (event.key === '/' && tag !== 'INPUT' && tag !== 'TEXTAREA') {
         event.preventDefault();
         searchInput.focus();
       }
@@ -350,10 +380,12 @@ function initRoadmap() {
     const card = createElement('article', 'roadmap-card reveal');
 
     const head = createElement('div', 'roadmap-head');
-    head.append(
-      createElement('span', 'project-badge', item.category),
-      createElement('span', 'roadmap-status', 'In Progress')
-    );
+    const status = createElement('span', 'roadmap-status');
+    const dot = createElement('span', 'dot-wip');
+    dot.setAttribute('aria-hidden', 'true');
+    status.append(dot, document.createTextNode('In Progress'));
+
+    head.append(createElement('span', 'project-badge', item.category), status);
 
     const title = createElement('h3', 'roadmap-title', item.title);
     const desc = createElement('p', 'roadmap-desc', item.description);
@@ -443,12 +475,15 @@ function initProjectModal() {
     highlightsEl.replaceChildren(
       ...project.highlights.map((point) => createElement('li', '', point))
     );
-    tagsEl.replaceChildren(
-      ...project.stack.map((tech) => createElement('li', 'tag-item', tech))
-    );
+    tagsEl.replaceChildren(...project.stack.map((tech) => createElement('li', 'tag-item', tech)));
 
     liveEl.href = project.liveUrl;
-    repoEl.href = project.repoUrl;
+    if (project.repoUrl) {
+      repoEl.href = project.repoUrl;
+      repoEl.hidden = false;
+    } else {
+      repoEl.hidden = true;
+    }
 
     modal.hidden = false;
     document.body.style.overflow = 'hidden';
@@ -485,16 +520,44 @@ function initContactActions() {
     });
   }
 
+  const chipsContainer = document.getElementById('topic-chips');
+  const customGroup = document.getElementById('custom-topic-group');
+  const customInput = document.getElementById('wa-custom-topic');
+  let selectedTopic = 'Pembuatan Website / Landing Page';
+
+  if (chipsContainer) {
+    const chips = Array.from(chipsContainer.querySelectorAll('.topic-chip'));
+    for (const chip of chips) {
+      chip.addEventListener('click', () => {
+        selectedTopic = chip.dataset.topic;
+        for (const item of chips) {
+          const active = item === chip;
+          item.classList.toggle('is-selected', active);
+          item.setAttribute('aria-pressed', String(active));
+        }
+
+        const isCustom = selectedTopic === 'custom';
+        if (customGroup) customGroup.hidden = !isCustom;
+        if (customInput) {
+          customInput.required = isCustom;
+          if (isCustom) customInput.focus();
+        }
+      });
+    }
+  }
+
   const waForm = document.getElementById('wa-form');
   if (waForm) {
     waForm.addEventListener('submit', (event) => {
       event.preventDefault();
       const name = document.getElementById('wa-name').value.trim();
-      const topic = document.getElementById('wa-topic').value;
       const message = document.getElementById('wa-message').value.trim();
+      const customTopic = customInput ? customInput.value.trim() : '';
+      const finalTopic = selectedTopic === 'custom' ? customTopic || 'Request Khusus' : selectedTopic;
+
       if (!name || !message) return;
 
-      const composed = `Halo Habib (KansoLab),\nNama: ${name}\nKebutuhan: ${topic}\nPesan: ${message}`;
+      const composed = `Halo Hush (KansoLab),\nNama: ${name}\nKebutuhan: ${finalTopic}\nPesan: ${message}`;
       window.open(buildWaUrl(composed), '_blank', 'noopener,noreferrer');
       showToast('Membuka WhatsApp...');
     });
