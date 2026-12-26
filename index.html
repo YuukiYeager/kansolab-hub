@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KansoLab — Aplikasi Web Ringan &amp; Produk Digital Praktis</title>
+    <meta
+      name="description"
+      content="Hub portofolio dan etalase produk digital KansoLab (kansolab.dev) oleh Habib Hussen Fadillah — aplikasi belajar bahasa Arab, panduan ibadah, dan utilitas web harian."
+    />
+    <meta property="og:title" content="KansoLab — Aplikasi Web Ringan & Produk Digital Praktis" />
+    <meta
+      property="og:description"
+      content="Alat bantu belajar bahasa Arab, panduan ibadah, utilitas web harian, serta produk digital siap pakai."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://kansolab.dev" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header" id="top">
+      <div class="container header-inner">
+        <a href="#top" class="brand" aria-label="KansoLab Beranda">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-text">KansoLab</span>
+        </a>
+
+        <button
+          class="menu-toggle"
+          id="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-nav"
+          aria-label="Buka navigasi"
+        >
+          <span></span>
+          <span></span>
+        </button>
+
+        <nav class="site-nav" id="site-nav" aria-label="Navigasi utama">
+          <a href="#projects" class="nav-link">Aplikasi</a>
+          <a href="#store" class="nav-link">Produk Digital</a>
+          <a href="#about" class="nav-link">Tentang</a>
+          <a
+            href="https://mayar.to/kansolab"
+            class="btn btn-primary btn-sm nav-cta"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Toko Mayar
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container hero-inner">
+          <p class="eyebrow">kansolab.dev</p>
+          <h1 class="hero-title">Aplikasi Web Ringan &amp; Produk Digital Praktis.</h1>
+          <p class="hero-subtitle">
+            Dibangun oleh Habib Hussen Fadillah — menghadirkan alat bantu belajar bahasa Arab,
+            panduan ibadah, serta utilitas web harian.
+          </p>
+          <div class="hero-actions">
+            <a
+              href="https://mayar.to/kansolab"
+              class="btn btn-primary"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Lihat Produk Digital
+            </a>
+            <a href="#projects" class="btn btn-secondary">Jelajahi Aplikasi</a>
+          </div>
+          <dl class="hero-meta" aria-label="Ringkasan">
+            <div>
+              <dt>Aplikasi Aktif</dt>
+              <dd id="project-count">6</dd>
+            </div>
+            <div>
+              <dt>Fokus</dt>
+              <dd>Edukasi &amp; Utilitas</dd>
+            </div>
+            <div>
+              <dt>Prinsip</dt>
+              <dd>Ringan &amp; Fokus</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="section" id="projects" aria-labelledby="projects-heading">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">Etalase Aplikasi</p>
+              <h2 class="section-title" id="projects-heading">Aplikasi Aktif</h2>
+            </div>
+            <div class="filter-bar" id="filter-bar" role="tablist" aria-label="Filter kategori"></div>
+          </div>
+
+          <div class="projects-grid" id="projects-grid"></div>
+        </div>
+      </section>
+
+      <section class="section section-store" id="store" aria-labelledby="store-heading">
+        <div class="container">
+          <div class="store-card">
+            <div class="store-content">
+              <p class="section-kicker">Mayar Showcase</p>
+              <h2 class="store-title" id="store-heading">Produk Digital KansoLab</h2>
+              <p class="store-desc">
+                Template produktivitas, digital planner ibadah &amp; belajar, serta panduan praktis
+                siap pakai.
+              </p>
+              <ul class="store-list">
+                <li>Template Produktivitas</li>
+                <li>Digital Planner Ibadah &amp; Belajar</li>
+                <li>Panduan Praktis Siap Pakai</li>
+              </ul>
+            </div>
+            <div class="store-action">
+              <a
+                href="https://mayar.to/kansolab"
+                class="btn btn-primary btn-lg"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Kunjungi Toko Mayar
+              </a>
+              <p class="store-note">mayar.to/kansolab</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-about" id="about" aria-labelledby="about-heading">
+        <div class="container about-inner">
+          <div>
+            <p class="section-kicker">Tentang</p>
+            <h2 class="section-title" id="about-heading">Dibuat dengan pendekatan sederhana.</h2>
+          </div>
+          <p class="about-copy">
+            <strong>KansoLab</strong> berakar dari prinsip <em>kansō</em> (kesederhanaan yang
+            terarah). Setiap aplikasi dan produk digital dirancang agar cepat dibuka, mudah
+            dipahami, dan langsung membantu kebutuhan belajar bahasa Arab, ibadah harian, maupun
+            produktivitas kerja tanpa distraksi berlebih.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p class="footer-copy">Copyright &copy; 2026 KansoLab</p>
+        <div class="footer-links">
+          <a
+            href="https://github.com/YuukiYeager"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub
+          </a>
+          <a
+            href="https://mayar.to/kansolab"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Toko Mayar
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
