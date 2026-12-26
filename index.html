@@ -3,15 +3,15 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>KansoLab — Aplikasi Web Ringan &amp; Produk Digital Praktis</title>
+    <title>KansoLab — Aplikasi Web Ringan, Jasa Web &amp; Produk Digital</title>
     <meta
       name="description"
-      content="Hub portofolio dan etalase produk digital KansoLab (kansolab.dev) oleh Habib Hussen Fadillah — aplikasi belajar bahasa Arab, panduan ibadah, dan utilitas web harian."
+      content="Hub portofolio dan etalase produk digital KansoLab (kansolab.dev) oleh Habib Hussen Fadillah — pembuat Binaqu Academy, aplikasi belajar bahasa Arab, panduan ibadah, utilitas web harian, dan layanan pembuatan website."
     />
     <meta property="og:title" content="KansoLab — Aplikasi Web Ringan & Produk Digital Praktis" />
     <meta
       property="og:description"
-      content="Alat bantu belajar bahasa Arab, panduan ibadah, utilitas web harian, serta produk digital siap pakai."
+      content="Portofolio karya Habib Hussen Fadillah: Binaqu Academy, alat bantu belajar bahasa Arab, panduan ibadah, utilitas web harian, serta produk digital siap pakai."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://kansolab.dev" />
@@ -20,10 +20,26 @@
       type="image/svg+xml"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d4e4a'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,sans-serif' font-size='36' font-weight='800' fill='%23ffffff'%3EK%3C/text%3E%3C/svg%3E"
     />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Habib Hussen Fadillah",
+        "alternateName": "KansoLab",
+        "url": "https://kansolab.dev",
+        "sameAs": [
+          "https://github.com/YuukiYeager",
+          "https://mayar.to/kansolab",
+          "https://binaqu.com"
+        ],
+        "jobTitle": "Web Developer & Digital Product Creator"
+      }
+    </script>
     <script>
       (function () {
         var saved = localStorage.getItem('kansolab-theme');
-        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var prefersDark =
+          window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
         var theme = saved || (prefersDark ? 'dark' : 'light');
         if (theme === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
       })();
@@ -37,6 +53,8 @@
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
     <header class="site-header" id="top">
       <div class="container header-inner">
         <a href="#top" class="brand" aria-label="KansoLab Beranda">
@@ -52,10 +70,32 @@
             aria-label="Ganti tema gelap atau terang"
             title="Ganti tema"
           >
-            <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg
+              class="icon-moon"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
               <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
             </svg>
-            <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg
+              class="icon-sun"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
               <circle cx="12" cy="12" r="5" />
               <line x1="12" y1="1" x2="12" y2="3" />
               <line x1="12" y1="21" x2="12" y2="23" />
@@ -82,9 +122,11 @@
         </div>
 
         <nav class="site-nav" id="site-nav" aria-label="Navigasi utama">
+          <a href="#featured" class="nav-link">Unggulan</a>
           <a href="#projects" class="nav-link">Aplikasi</a>
+          <a href="#services" class="nav-link">Layanan</a>
           <a href="#store" class="nav-link">Produk Digital</a>
-          <a href="#about" class="nav-link">Tentang</a>
+          <a href="#contact" class="nav-link">Kontak</a>
           <a
             href="https://mayar.to/kansolab"
             class="btn btn-primary btn-sm nav-cta"
@@ -100,11 +142,17 @@
     <main>
       <section class="hero">
         <div class="container hero-inner">
-          <p class="eyebrow">kansolab.dev</p>
+          <div class="hero-top-row">
+            <p class="eyebrow">kansolab.dev</p>
+            <a href="#contact" class="status-pill">
+              <span class="status-dot" aria-hidden="true"></span>
+              Tersedia untuk proyek web &amp; kolaborasi
+            </a>
+          </div>
           <h1 class="hero-title">Aplikasi Web Ringan &amp; Produk Digital Praktis.</h1>
           <p class="hero-subtitle">
-            Dibangun oleh Habib Hussen Fadillah — menghadirkan alat bantu belajar bahasa Arab,
-            panduan ibadah, serta utilitas web harian.
+            Dibangun oleh <strong>Habib Hussen Fadillah</strong> — menghadirkan platform web
+            produksi, alat bantu belajar bahasa Arab, panduan ibadah, serta utilitas web harian.
           </p>
           <div class="hero-actions">
             <a
@@ -116,6 +164,14 @@
               Lihat Produk Digital
             </a>
             <a href="#projects" class="btn btn-secondary">Jelajahi Aplikasi</a>
+            <a
+              href="https://wa.me/6285942895812?text=Halo%20Habib%20%28KansoLab%29%2C%20saya%20ingin%20berdiskusi%20mengenai%20proyek%20web%20atau%20kolaborasi."
+              class="btn btn-ghost"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Chat WhatsApp
+            </a>
           </div>
           <dl class="hero-meta" aria-label="Ringkasan">
             <div>
@@ -123,14 +179,127 @@
               <dd id="project-count">6</dd>
             </div>
             <div>
-              <dt>Fokus</dt>
-              <dd>Edukasi &amp; Utilitas</dd>
+              <dt>Web Produksi</dt>
+              <dd>Binaqu.com</dd>
             </div>
             <div>
-              <dt>Prinsip</dt>
-              <dd>Ringan &amp; Fokus</dd>
+              <dt>Eksperimen Lab</dt>
+              <dd id="roadmap-count">4</dd>
+            </div>
+            <div>
+              <dt>Fokus Utama</dt>
+              <dd>Edukasi &amp; Utilitas</dd>
             </div>
           </dl>
+        </div>
+      </section>
+
+      <section class="section section-featured" id="featured" aria-labelledby="featured-heading">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">Studi Kasus Produksi</p>
+              <h2 class="section-title" id="featured-heading">Proyek Unggulan</h2>
+            </div>
+            <p class="section-lead">
+              Website komersial &amp; edukasi yang dibangun penuh dari nol hingga rilis produksi.
+            </p>
+          </div>
+
+          <article class="featured-card reveal">
+            <div class="featured-body">
+              <div class="featured-badges">
+                <span class="project-badge">Produksi Aktif</span>
+                <span class="meta-pill">Solo Built End-to-End</span>
+              </div>
+              <h3 class="featured-title">Binaqu Academy — Platform Kursus Al-Qur'an Online</h3>
+              <p class="featured-desc">
+                Website resmi <strong>Binaqu Academy</strong> (<code>binaqu.com</code>), platform
+                kursus tahsin dan belajar membaca Al-Qur'an online dengan sistem privat 1-on-1 dan
+                semi-privat. Meski membawa identitas tim pengajar Binaqu, seluruh perancangan
+                antarmuka, arsitektur halaman, hingga implementasi teknis website ini saya bangun
+                penuh secara mandiri.
+              </p>
+
+              <ul class="featured-highlights">
+                <li>
+                  <strong>Alur Program Jelas</strong>
+                  <span>Menyajikan paket Privat, Semi-Privat, dan tingkatan belajar (Dasar–Mahir).</span>
+                </li>
+                <li>
+                  <strong>Konversi Pendaftaran</strong>
+                  <span>Struktur informasi placement test, jadwal fleksibel, &amp; CTA pendaftaran cepat.</span>
+                </li>
+                <li>
+                  <strong>Ringan &amp; Mobile-First</strong>
+                  <span>Dioptimalkan untuk kenyamanan akses calon peserta dari perangkat seluler.</span>
+                </li>
+                <li>
+                  <strong>Peran Penuh (Solo)</strong>
+                  <span>UI/UX Design, Frontend Engineering, Copy Structure, &amp; Deployment.</span>
+                </li>
+              </ul>
+
+              <div class="featured-actions">
+                <a
+                  href="https://binaqu.com/"
+                  class="btn btn-primary"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Kunjungi binaqu.com
+                </a>
+                <a
+                  href="https://wa.me/6285942895812?text=Halo%20Habib%2C%20saya%20melihat%20portofolio%20binaqu.com%20di%20KansoLab%20dan%20tertarik%20membuat%20website%20serupa."
+                  class="btn btn-secondary"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Pesan Website Serupa
+                </a>
+              </div>
+            </div>
+
+            <div class="featured-preview" aria-hidden="true">
+              <div class="browser-frame">
+                <div class="browser-bar">
+                  <div class="browser-dots">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                  </div>
+                  <div class="browser-url">https://binaqu.com</div>
+                </div>
+                <div class="browser-content">
+                  <div class="mock-kicker">BINAQU ACADEMY</div>
+                  <div class="mock-heading">Belajar Membaca &amp; Tahsin Al-Qur'an Online</div>
+                  <div class="mock-sub">
+                    Privat 1-on-1 bersama pengajar berpengalaman dengan jadwal fleksibel &amp;
+                    placement test.
+                  </div>
+                  <div class="mock-pills">
+                    <span>Program Dasar (Iqra')</span>
+                    <span>Tahsin &amp; Tajwid</span>
+                    <span>Privat 1-on-1</span>
+                  </div>
+                  <div class="mock-grid">
+                    <div class="mock-box">
+                      <small>Format</small>
+                      <strong>WA / Zoom / Meet</strong>
+                    </div>
+                    <div class="mock-box">
+                      <small>Jadwal</small>
+                      <strong>Pagi – Malam</strong>
+                    </div>
+                    <div class="mock-box">
+                      <small>Status</small>
+                      <strong>Live Production</strong>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
         </div>
       </section>
 
@@ -141,16 +310,78 @@
               <p class="section-kicker">Etalase Aplikasi</p>
               <h2 class="section-title" id="projects-heading">Aplikasi Aktif</h2>
             </div>
-            <div class="filter-bar" id="filter-bar" role="tablist" aria-label="Filter kategori"></div>
+
+            <div class="projects-controls">
+              <label class="search-field" for="project-search">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="11" cy="11" r="8" />
+                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                </svg>
+                <input
+                  id="project-search"
+                  type="search"
+                  placeholder="Cari aplikasi atau teknologi... (tekan /)"
+                  autocomplete="off"
+                />
+              </label>
+              <div class="filter-bar" id="filter-bar" role="tablist" aria-label="Filter kategori"></div>
+            </div>
           </div>
 
           <div class="projects-grid" id="projects-grid"></div>
+          <p class="empty-state" id="projects-empty" hidden>
+            Tidak ada aplikasi yang cocok dengan pencarian tersebut. Coba kata kunci lain atau pilih
+            kategori <strong>Semua</strong>.
+          </p>
+        </div>
+      </section>
+
+      <section class="section section-roadmap" id="roadmap" aria-labelledby="roadmap-heading">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">Lab &amp; Eksperimen</p>
+              <h2 class="section-title" id="roadmap-heading">Sedang Dikembangkan</h2>
+            </div>
+            <p class="section-lead">
+              Inisiatif open-source berikutnya di KansoLab, termasuk perangkat web aksesibilitas dan
+              pendamping hafalan.
+            </p>
+          </div>
+          <div class="roadmap-grid" id="roadmap-grid"></div>
+        </div>
+      </section>
+
+      <section class="section section-services" id="services" aria-labelledby="services-heading">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">Layanan</p>
+              <h2 class="section-title" id="services-heading">Butuh Website atau Aplikasi Web?</h2>
+            </div>
+            <p class="section-lead">
+              Terbuka untuk pembuatan website lembaga, landing page konversi, hingga aplikasi web
+              kustom yang ringan dan mudah dirawat.
+            </p>
+          </div>
+
+          <div class="services-grid" id="services-grid"></div>
         </div>
       </section>
 
       <section class="section section-store" id="store" aria-labelledby="store-heading">
         <div class="container">
-          <div class="store-card">
+          <div class="store-card reveal">
             <div class="store-content">
               <p class="section-kicker">Mayar Showcase</p>
               <h2 class="store-title" id="store-heading">Produk Digital KansoLab</h2>
@@ -184,38 +415,241 @@
           <div>
             <p class="section-kicker">Tentang</p>
             <h2 class="section-title" id="about-heading">Dibuat dengan pendekatan sederhana.</h2>
+            <p class="about-author">Habib Hussen Fadillah — Founder &amp; Developer KansoLab</p>
           </div>
-          <p class="about-copy">
-            <strong>KansoLab</strong> berakar dari prinsip <em>kansō</em> (kesederhanaan yang
-            terarah). Setiap aplikasi dan produk digital dirancang agar cepat dibuka, mudah
-            dipahami, dan langsung membantu kebutuhan belajar bahasa Arab, ibadah harian, maupun
-            produktivitas kerja tanpa distraksi berlebih.
-          </p>
+          <div class="about-body">
+            <p class="about-copy">
+              <strong>KansoLab</strong> berakar dari prinsip <em>kansō</em> (kesederhanaan yang
+              terarah). Setiap aplikasi dan produk digital dirancang agar cepat dibuka, mudah
+              dipahami, dan langsung membantu kebutuhan belajar bahasa Arab, ibadah harian, maupun
+              produktivitas kerja tanpa distraksi berlebih.
+            </p>
+            <ul class="skill-list" aria-label="Keahlian inti">
+              <li>HTML5 / CSS3 / Vanilla JS</li>
+              <li>TypeScript</li>
+              <li>Python &amp; FastAPI</li>
+              <li>Web Audio &amp; FFmpeg</li>
+              <li>UI/UX Editorial</li>
+              <li>SEO &amp; Web Performance</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-faq" id="faq" aria-labelledby="faq-heading">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">Pertanyaan Umum</p>
+              <h2 class="section-title" id="faq-heading">FAQ Singkat</h2>
+            </div>
+          </div>
+          <div class="faq-list" id="faq-list"></div>
+        </div>
+      </section>
+
+      <section class="section section-contact" id="contact" aria-labelledby="contact-heading">
+        <div class="container">
+          <div class="contact-card reveal">
+            <div class="contact-info">
+              <p class="section-kicker">Kontak Langsung</p>
+              <h2 class="section-title" id="contact-heading">Mari diskusikan kebutuhan Anda.</h2>
+              <p class="contact-desc">
+                Ingin membuat website seperti <strong>binaqu.com</strong>, membangun aplikasi web
+                edukasi/utilitas, atau menanyakan produk digital? Hubungi langsung via WhatsApp.
+              </p>
+
+              <div class="contact-direct">
+                <div class="wa-box">
+                  <span class="wa-label">WhatsApp</span>
+                  <strong class="wa-number">0859-4289-5812</strong>
+                </div>
+                <div class="wa-buttons">
+                  <a
+                    href="https://wa.me/6285942895812?text=Halo%20Habib%20%28KansoLab%29%2C%20saya%20ingin%20bertanya."
+                    class="btn btn-primary btn-sm"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Buka WhatsApp
+                  </a>
+                  <button
+                    type="button"
+                    class="btn btn-secondary btn-sm"
+                    id="copy-wa-btn"
+                    data-copy="085942895812"
+                  >
+                    Salin Nomor
+                  </button>
+                </div>
+              </div>
+
+              <div class="contact-links">
+                <a
+                  href="https://binaqu.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  binaqu.com &nearr;
+                </a>
+                <a
+                  href="https://github.com/YuukiYeager"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  github.com/YuukiYeager &nearr;
+                </a>
+                <a
+                  href="https://mayar.to/kansolab"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  mayar.to/kansolab &nearr;
+                </a>
+              </div>
+            </div>
+
+            <form class="wa-form" id="wa-form">
+              <h3 class="wa-form-title">Kirim Pesan Cepat ke WhatsApp</h3>
+              <div class="form-group">
+                <label for="wa-name">Nama</label>
+                <input
+                  id="wa-name"
+                  name="name"
+                  type="text"
+                  placeholder="Nama atau instansi Anda"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="wa-topic">Kebutuhan</label>
+                <select id="wa-topic" name="topic">
+                  <option value="Pembuatan Website / Landing Page">
+                    Pembuatan Website / Landing Page
+                  </option>
+                  <option value="Aplikasi Web Kustom">Aplikasi Web Kustom</option>
+                  <option value="Produk Digital KansoLab">Produk Digital KansoLab</option>
+                  <option value="Kolaborasi / Lainnya">Kolaborasi / Lainnya</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="wa-message">Ringkasan Pesan</label>
+                <textarea
+                  id="wa-message"
+                  name="message"
+                  rows="3"
+                  placeholder="Ceritakan singkat proyek atau pertanyaan Anda..."
+                  required
+                ></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary btn-full">
+                Lanjutkan ke WhatsApp
+              </button>
+            </form>
+          </div>
         </div>
       </section>
     </main>
 
     <footer class="site-footer">
       <div class="container footer-inner">
-        <p class="footer-copy">Copyright &copy; 2026 KansoLab</p>
+        <p class="footer-copy">Copyright &copy; 2026 KansoLab &middot; Habib Hussen Fadillah</p>
         <div class="footer-links">
+          <a href="https://binaqu.com/" target="_blank" rel="noopener noreferrer">Binaqu</a>
+          <a href="https://github.com/YuukiYeager" target="_blank" rel="noopener noreferrer">
+            GitHub
+          </a>
+          <a href="https://mayar.to/kansolab" target="_blank" rel="noopener noreferrer">
+            Toko Mayar
+          </a>
           <a
-            href="https://github.com/YuukiYeager"
+            href="https://wa.me/6285942895812"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            WhatsApp
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <div class="floating-tools">
+      <button
+        type="button"
+        class="back-to-top"
+        id="back-to-top"
+        aria-label="Kembali ke atas"
+        title="Kembali ke atas"
+      >
+        &uarr;
+      </button>
+      <a
+        href="https://wa.me/6285942895812?text=Halo%20Habib%20%28KansoLab%29%2C%20saya%20ingin%20bertanya."
+        class="floating-wa"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Chat via WhatsApp"
+      >
+        <span class="floating-wa-dot" aria-hidden="true"></span>
+        WhatsApp
+      </a>
+    </div>
+
+    <div
+      class="modal-backdrop"
+      id="project-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+      hidden
+    >
+      <div class="modal-dialog">
+        <div class="modal-head">
+          <span class="project-badge" id="modal-category"></span>
+          <button
+            type="button"
+            class="modal-close"
+            id="modal-close"
+            aria-label="Tutup detail"
+          >
+            &times;
+          </button>
+        </div>
+        <h3 class="modal-title" id="modal-title"></h3>
+        <p class="modal-desc" id="modal-desc"></p>
+        <div class="modal-section">
+          <p class="modal-label">Fitur Utama</p>
+          <ul class="modal-highlights" id="modal-highlights"></ul>
+        </div>
+        <div class="modal-section">
+          <p class="modal-label">Teknologi</p>
+          <ul class="tag-list" id="modal-tags"></ul>
+        </div>
+        <div class="modal-actions">
+          <a
+            id="modal-live"
+            href="#"
+            class="btn btn-primary"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Buka App
+          </a>
+          <a
+            id="modal-repo"
+            href="#"
+            class="btn btn-secondary"
             target="_blank"
             rel="noopener noreferrer"
           >
             GitHub
           </a>
-          <a
-            href="https://mayar.to/kansolab"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Toko Mayar
-          </a>
+          <button type="button" class="btn btn-ghost" id="modal-copy">Salin Link</button>
         </div>
       </div>
-    </footer>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
     <script src="app.js"></script>
   </body>

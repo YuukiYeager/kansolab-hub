@@ -1,9 +1,18 @@
+const WHATSAPP_NUMBER = '6285942895812';
+const ALL_CATEGORY = 'Semua';
+const THEME_STORAGE_KEY = 'kansolab-theme';
+
 const PROJECTS = [
   {
     title: 'Iqro Play',
     category: 'Edukasi & Ibadah',
     description:
       'Aplikasi belajar Iqro & huruf Hijaiyah interaktif untuk anak dengan audio pelafalan native dan latihan membaca bertahap.',
+    highlights: [
+      'Audio pelafalan native untuk setiap huruf dan suku kata.',
+      'Tampilan visual ramah anak dengan latihan membaca bertahap.',
+      'Ringan dan langsung bisa dibuka dari browser HP tanpa instalasi.',
+    ],
     stack: ['JavaScript', 'Web Audio'],
     liveUrl: 'https://iqro-play.vercel.app',
     repoUrl: 'https://github.com/YuukiYeager/iqro-play',
@@ -13,6 +22,11 @@ const PROJECTS = [
     category: 'Edukasi & Ibadah',
     description:
       "Modul web Ilmu Nahwu interaktif dengan bedah i'rab per kata yang bisa diklik, bagan kaidah visual, pengaturan harakat, dan latihan soal.",
+    highlights: [
+      "Bedah i'rab interaktif per kata yang bisa diklik langsung.",
+      'Bagan kaidah visual dan kontrol tampilan harakat.',
+      'Latihan soal bertahap untuk menguji pemahaman tata bahasa Arab.',
+    ],
     stack: ['TypeScript', 'Web App'],
     liveUrl: 'https://nahwu-lab.vercel.app',
     repoUrl: 'https://github.com/YuukiYeager/nahwu-lab',
@@ -22,6 +36,11 @@ const PROJECTS = [
     category: 'Edukasi & Ibadah',
     description:
       'Kumpulan alat bantu digital dan panduan praktis manasik untuk mendampingi jamaah haji.',
+    highlights: [
+      'Panduan rangkaian manasik terstruktur dan mudah dibaca di lapangan.',
+      'Alat bantu praktis pendukung aktivitas ibadah jamaah.',
+      'Antarmuka bersih dengan fokus keterbacaan tinggi di layar seluler.',
+    ],
     stack: ['TypeScript', 'Web App'],
     liveUrl: 'https://manasik-kit.vercel.app',
     repoUrl: 'https://github.com/YuukiYeager/manasik-kit',
@@ -31,6 +50,11 @@ const PROJECTS = [
     category: 'Produktivitas & Utilitas',
     description:
       'Aplikasi web minimalis untuk melatih kecepatan dan akurasi mengetik lintas bahasa dan tata letak keyboard.',
+    highlights: [
+      'Mendukung latihan mengetik multibahasa dan ragam layout keyboard.',
+      'Pelacakan kecepatan (WPM) dan tingkat akurasi secara real-time.',
+      'Desain bebas distraksi untuk fokus penuh pada ritme mengetik.',
+    ],
     stack: ['TypeScript', 'Web App'],
     liveUrl: 'https://poly-type-delta.vercel.app',
     repoUrl: 'https://github.com/YuukiYeager/poly-type',
@@ -40,6 +64,11 @@ const PROJECTS = [
     category: 'Produktivitas & Utilitas',
     description:
       'Hub utilitas serbaguna untuk pengolahan file PDF (gabung, kompres, perbaikan) serta pengunduhan dan konversi media.',
+    highlights: [
+      'Pengolahan PDF lengkap: gabung, kompres, perbaikan, dan izin dokumen.',
+      'Utilitas unduh dan konversi media berbasis FFmpeg.',
+      'Backend API cepat dengan FastAPI & Python.',
+    ],
     stack: ['JavaScript', 'FastAPI', 'Python', 'FFmpeg'],
     liveUrl: 'https://my-tool-pink.vercel.app',
     repoUrl: 'https://github.com/YuukiYeager/my-tool-',
@@ -49,13 +78,111 @@ const PROJECTS = [
     category: 'Kreatif & Media',
     description:
       'Hub terpusat untuk mengumpulkan, meninjau, dan mengelola aset editing video dan foto (B-roll, overlay, SFX, LUT, font, tekstur).',
+    highlights: [
+      'Pengelompokan aset rapi: B-roll, overlay, SFX, LUT, font, dan tekstur.',
+      'Pratinjau cepat untuk mempercepat alur kerja editor video & foto.',
+      'Struktur katalog bersih agar aset mudah ditemukan kembali.',
+    ],
     stack: ['TypeScript', 'Web App'],
     liveUrl: 'https://edit-stash.vercel.app',
     repoUrl: 'https://github.com/YuukiYeager/edit-stash',
   },
 ];
 
-const ALL_CATEGORY = 'Semua';
+const ROADMAP = [
+  {
+    title: 'Murajaah Drill',
+    category: 'Edukasi & Ibadah',
+    description:
+      "Tes hafalan Al-Qur'an (muraja'ah & tasmi') interaktif dengan sambung ayat acak, kuis mutasyabihat, dan filter per juz atau surah.",
+    repoUrl: 'https://github.com/YuukiYeager/murajaah-drill',
+  },
+  {
+    title: 'Voice Lens',
+    category: 'Aksesibilitas',
+    description:
+      'Perangkat web berbasis suara untuk tunanetra: pembaca teks/gambar otomatis (OCR/AI), pengenal objek serta nominal uang, ramah screen reader.',
+    repoUrl: 'https://github.com/YuukiYeager/voice-lens',
+  },
+  {
+    title: 'Neuro Kit',
+    category: 'Aksesibilitas',
+    description:
+      'Alat bantu web untuk penyandang autisme: papan komunikasi visual (AAC), jadwal rutinitas bergambar, timer visual, dan regulasi sensorik.',
+    repoUrl: 'https://github.com/YuukiYeager/neuro-kit',
+  },
+  {
+    title: 'Key Beat',
+    category: 'Kreatif & Media',
+    description:
+      'Piano digital web ramah HP yang mengubah lagu pilihan menjadi panduan tuts menyala dan notasi ketukan interaktif.',
+    repoUrl: 'https://github.com/YuukiYeager/key-beat',
+  },
+];
+
+const SERVICES = [
+  {
+    number: '01',
+    title: 'Website Lembaga & Landing Page',
+    description:
+      'Cocok untuk akademi, kursus online, UMKM, atau personal brand — seperti Binaqu Academy.',
+    points: [
+      'Desain editorial bersih, cepat, & mobile-first',
+      'Struktur copy & alur pendaftaran WhatsApp',
+      'SEO dasar, Open Graph, & siap rilis produksi',
+    ],
+    waText: 'Halo Habib (KansoLab), saya tertarik membuat Website Lembaga / Landing Page.',
+  },
+  {
+    number: '02',
+    title: 'Aplikasi Web Interaktif & Kustom',
+    description:
+      'Pengembangan aplikasi belajar, modul interaktif, alat bantu ibadah, atau utilitas bisnis ringan.',
+    points: [
+      'Arsitektur modular dengan JavaScript / TypeScript',
+      'Integrasi API atau backend Python / FastAPI',
+      'Fokus kecepatan muat dan kemudahan penggunaan',
+    ],
+    waText: 'Halo Habib (KansoLab), saya ingin mendiskusikan pembuatan Aplikasi Web Kustom.',
+  },
+  {
+    number: '03',
+    title: 'Optimasi UI/UX & Redesign Web',
+    description:
+      'Merapikan tampilan website lama agar lebih profesional, responsif di HP, dan nyaman dibaca.',
+    points: [
+      'Audit keterbacaan, kontras, & tata letak mobile',
+      'Implementasi Dark/Light mode & sistem desain',
+      'Perbaikan performa muat halaman tanpa bloat',
+    ],
+    waText: 'Halo Habib (KansoLab), saya ingin konsultasi Optimasi UI/UX & Redesign Website.',
+  },
+];
+
+const FAQS = [
+  {
+    question: 'Apakah semua aplikasi web di KansoLab bisa digunakan gratis?',
+    answer:
+      'Ya, aplikasi web di etalase Aplikasi Aktif (seperti Iqro Play, Nahwu Lab, Manasik Kit, Poly Type, My Tool Hub, dan Edit Stash) dapat langsung dibuka dan digunakan lewat browser.',
+  },
+  {
+    question: 'Apakah website binaqu.com benar-benar dibangun sendiri?',
+    answer:
+      'Betul. Meskipun Binaqu Academy beroperasi bersama tim pengajar untuk layanan kursusnya, seluruh perancangan dan pembangunan website binaqu.com saya kerjakan secara penuh dari awal hingga rilis.',
+  },
+  {
+    question: 'Bagaimana cara memesan jasa pembuatan website atau aplikasi web?',
+    answer:
+      'Cukup isi form pesan cepat di bagian Kontak atau klik tombol WhatsApp (0859-4289-5812). Ceritakan gambaran singkat kebutuhan Anda, lalu kita diskusikan ruang lingkup, estimasi waktu, dan biayanya.',
+  },
+  {
+    question: 'Di mana saya bisa melihat dan membeli produk digital KansoLab?',
+    answer:
+      'Seluruh template produktivitas, digital planner ibadah & belajar, serta panduan praktis tersedia resmi melalui etalase Toko Mayar di mayar.to/kansolab.',
+  },
+];
+
+let toastTimer = null;
 
 function createElement(tag, className, text) {
   const el = document.createElement(tag);
@@ -64,10 +191,52 @@ function createElement(tag, className, text) {
   return el;
 }
 
-function createProjectCard(project) {
+function buildWaUrl(text) {
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+}
+
+function showToast(message) {
+  const toast = document.getElementById('toast');
+  if (!toast) return;
+  toast.textContent = message;
+  toast.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    toast.hidden = true;
+  }, 2400);
+}
+
+async function copyToClipboard(text, successMsg) {
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(text);
+    } else {
+      const area = document.createElement('textarea');
+      area.value = text;
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.select();
+      document.execCommand('copy');
+      area.remove();
+    }
+    showToast(successMsg);
+  } catch {
+    showToast('Gagal menyalin otomatis. Silakan salin manual.');
+  }
+}
+
+function createProjectCard(project, onOpenDetail) {
   const card = createElement('article', 'project-card');
 
+  const topRow = createElement('div', 'project-card-top');
   const badge = createElement('span', 'project-badge', project.category);
+  const detailBtn = createElement('button', 'detail-trigger', 'Detail');
+  detailBtn.type = 'button';
+  detailBtn.setAttribute('aria-label', `Lihat detail ${project.title}`);
+  detailBtn.addEventListener('click', () => onOpenDetail(project));
+  topRow.append(badge, detailBtn);
+
   const title = createElement('h3', 'project-title', project.title);
   const desc = createElement('p', 'project-desc', project.description);
 
@@ -90,30 +259,48 @@ function createProjectCard(project) {
   repoLink.rel = 'noopener noreferrer';
 
   actions.append(liveLink, repoLink);
-  card.append(badge, title, desc, tagList, actions);
+  card.append(topRow, title, desc, tagList, actions);
   return card;
 }
 
-function renderProjects(grid, category) {
-  const filtered =
-    category === ALL_CATEGORY
-      ? PROJECTS
-      : PROJECTS.filter((project) => project.category === category);
+function initProjectsSection(onOpenDetail) {
+  const grid = document.getElementById('projects-grid');
+  const filterBar = document.getElementById('filter-bar');
+  const searchInput = document.getElementById('project-search');
+  const emptyState = document.getElementById('projects-empty');
+  if (!grid || !filterBar) return;
 
-  const fragment = document.createDocumentFragment();
-  for (const project of filtered) {
-    fragment.appendChild(createProjectCard(project));
-  }
-  grid.replaceChildren(fragment);
-}
-
-function initFilters(filterBar, grid) {
   const categories = [ALL_CATEGORY, ...new Set(PROJECTS.map((project) => project.category))];
   let activeCategory = ALL_CATEGORY;
+  let searchQuery = '';
+
+  const render = () => {
+    const q = searchQuery.trim().toLowerCase();
+    const filtered = PROJECTS.filter((project) => {
+      const matchCategory = activeCategory === ALL_CATEGORY || project.category === activeCategory;
+      if (!matchCategory) return false;
+      if (!q) return true;
+      const haystack = `${project.title} ${project.category} ${project.description} ${project.stack.join(' ')}`.toLowerCase();
+      return haystack.includes(q);
+    });
+
+    const fragment = document.createDocumentFragment();
+    for (const project of filtered) {
+      fragment.appendChild(createProjectCard(project, onOpenDetail));
+    }
+    grid.replaceChildren(fragment);
+    if (emptyState) emptyState.hidden = filtered.length > 0;
+  };
 
   const buttons = categories.map((category) => {
-    const btn = createElement('button', 'filter-btn', category);
+    const count =
+      category === ALL_CATEGORY
+        ? PROJECTS.length
+        : PROJECTS.filter((project) => project.category === category).length;
+
+    const btn = createElement('button', 'filter-btn', `${category} (${count})`);
     btn.type = 'button';
+    btn.dataset.category = category;
     btn.setAttribute('role', 'tab');
     btn.setAttribute('aria-selected', String(category === activeCategory));
     if (category === activeCategory) btn.classList.add('is-active');
@@ -123,19 +310,195 @@ function initFilters(filterBar, grid) {
       activeCategory = category;
 
       for (const item of buttons) {
-        const isMatch = item.textContent === activeCategory;
+        const isMatch = item.dataset.category === activeCategory;
         item.classList.toggle('is-active', isMatch);
         item.setAttribute('aria-selected', String(isMatch));
       }
 
-      renderProjects(grid, activeCategory);
+      render();
     });
 
     return btn;
   });
 
   filterBar.replaceChildren(...buttons);
-  renderProjects(grid, activeCategory);
+
+  if (searchInput) {
+    searchInput.addEventListener('input', (event) => {
+      searchQuery = event.target.value;
+      render();
+    });
+
+    document.addEventListener('keydown', (event) => {
+      const tag = document.activeElement ? document.activeElement.tagName : '';
+      if (event.key === '/' && tag !== 'INPUT' && tag !== 'TEXTAREA' && tag !== 'SELECT') {
+        event.preventDefault();
+        searchInput.focus();
+      }
+    });
+  }
+
+  render();
+}
+
+function initRoadmap() {
+  const grid = document.getElementById('roadmap-grid');
+  if (!grid) return;
+
+  const fragment = document.createDocumentFragment();
+  for (const item of ROADMAP) {
+    const card = createElement('article', 'roadmap-card reveal');
+
+    const head = createElement('div', 'roadmap-head');
+    head.append(
+      createElement('span', 'project-badge', item.category),
+      createElement('span', 'roadmap-status', 'In Progress')
+    );
+
+    const title = createElement('h3', 'roadmap-title', item.title);
+    const desc = createElement('p', 'roadmap-desc', item.description);
+
+    const link = createElement('a', 'roadmap-link', 'Lihat Repo GitHub \u2197');
+    link.href = item.repoUrl;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+
+    card.append(head, title, desc, link);
+    fragment.appendChild(card);
+  }
+  grid.replaceChildren(fragment);
+}
+
+function initServices() {
+  const grid = document.getElementById('services-grid');
+  if (!grid) return;
+
+  const fragment = document.createDocumentFragment();
+  for (const service of SERVICES) {
+    const card = createElement('article', 'service-card reveal');
+    const num = createElement('span', 'service-num', service.number);
+    const title = createElement('h3', 'service-title', service.title);
+    const desc = createElement('p', 'service-desc', service.description);
+
+    const list = createElement('ul', 'service-points');
+    for (const point of service.points) {
+      list.appendChild(createElement('li', '', point));
+    }
+
+    const cta = createElement('a', 'btn btn-secondary btn-sm btn-full', 'Konsultasi via WhatsApp');
+    cta.href = buildWaUrl(service.waText);
+    cta.target = '_blank';
+    cta.rel = 'noopener noreferrer';
+
+    card.append(num, title, desc, list, cta);
+    fragment.appendChild(card);
+  }
+  grid.replaceChildren(fragment);
+}
+
+function initFaq() {
+  const container = document.getElementById('faq-list');
+  if (!container) return;
+
+  const fragment = document.createDocumentFragment();
+  FAQS.forEach((item, index) => {
+    const details = createElement('details', 'faq-item');
+    if (index === 0) details.open = true;
+
+    const summary = createElement('summary', '', item.question);
+    const answer = createElement('p', 'faq-answer', item.answer);
+    details.append(summary, answer);
+    fragment.appendChild(details);
+  });
+  container.replaceChildren(fragment);
+}
+
+function initProjectModal() {
+  const modal = document.getElementById('project-modal');
+  const closeBtn = document.getElementById('modal-close');
+  const categoryEl = document.getElementById('modal-category');
+  const titleEl = document.getElementById('modal-title');
+  const descEl = document.getElementById('modal-desc');
+  const highlightsEl = document.getElementById('modal-highlights');
+  const tagsEl = document.getElementById('modal-tags');
+  const liveEl = document.getElementById('modal-live');
+  const repoEl = document.getElementById('modal-repo');
+  const copyBtn = document.getElementById('modal-copy');
+
+  if (!modal) return () => {};
+
+  let currentProject = null;
+
+  const close = () => {
+    modal.hidden = true;
+    document.body.style.overflow = '';
+  };
+
+  const open = (project) => {
+    currentProject = project;
+    categoryEl.textContent = project.category;
+    titleEl.textContent = project.title;
+    descEl.textContent = project.description;
+
+    highlightsEl.replaceChildren(
+      ...project.highlights.map((point) => createElement('li', '', point))
+    );
+    tagsEl.replaceChildren(
+      ...project.stack.map((tech) => createElement('li', 'tag-item', tech))
+    );
+
+    liveEl.href = project.liveUrl;
+    repoEl.href = project.repoUrl;
+
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    if (closeBtn) closeBtn.focus();
+  };
+
+  if (closeBtn) closeBtn.addEventListener('click', close);
+
+  modal.addEventListener('click', (event) => {
+    if (event.target === modal) close();
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !modal.hidden) close();
+  });
+
+  if (copyBtn) {
+    copyBtn.addEventListener('click', () => {
+      if (currentProject) {
+        copyToClipboard(currentProject.liveUrl, `Link ${currentProject.title} disalin`);
+      }
+    });
+  }
+
+  return open;
+}
+
+function initContactActions() {
+  const copyWaBtn = document.getElementById('copy-wa-btn');
+  if (copyWaBtn) {
+    copyWaBtn.addEventListener('click', () => {
+      const value = copyWaBtn.dataset.copy || '085942895812';
+      copyToClipboard(value, 'Nomor WhatsApp 085942895812 disalin');
+    });
+  }
+
+  const waForm = document.getElementById('wa-form');
+  if (waForm) {
+    waForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const name = document.getElementById('wa-name').value.trim();
+      const topic = document.getElementById('wa-topic').value;
+      const message = document.getElementById('wa-message').value.trim();
+      if (!name || !message) return;
+
+      const composed = `Halo Habib (KansoLab),\nNama: ${name}\nKebutuhan: ${topic}\nPesan: ${message}`;
+      window.open(buildWaUrl(composed), '_blank', 'noopener,noreferrer');
+      showToast('Membuka WhatsApp...');
+    });
+  }
 }
 
 function initMobileMenu() {
@@ -158,8 +521,6 @@ function initMobileMenu() {
     link.addEventListener('click', closeMenu);
   }
 }
-
-const THEME_STORAGE_KEY = 'kansolab-theme';
 
 function initThemeToggle() {
   const toggle = document.getElementById('theme-toggle');
@@ -196,13 +557,76 @@ function initThemeToggle() {
   });
 }
 
+function initScrollEnhancements() {
+  const progress = document.getElementById('scroll-progress');
+  const backToTop = document.getElementById('back-to-top');
+  const navLinks = Array.from(document.querySelectorAll('.site-nav .nav-link'));
+  const sections = navLinks
+    .map((link) => document.querySelector(link.getAttribute('href')))
+    .filter(Boolean);
+
+  const onScroll = () => {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    if (progress && docHeight > 0) {
+      progress.style.width = `${Math.min(100, (scrollTop / docHeight) * 100)}%`;
+    }
+    if (backToTop) {
+      backToTop.classList.toggle('is-visible', scrollTop > 420);
+    }
+
+    let currentId = '';
+    for (const section of sections) {
+      if (scrollTop >= section.offsetTop - 130) {
+        currentId = `#${section.id}`;
+      }
+    }
+    for (const link of navLinks) {
+      link.classList.toggle('is-active', link.getAttribute('href') === currentId);
+    }
+  };
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  if (backToTop) {
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  const revealTargets = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        }
+      },
+      { threshold: 0.08 }
+    );
+    for (const el of revealTargets) observer.observe(el);
+  } else {
+    for (const el of revealTargets) el.classList.add('is-visible');
+  }
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   const countEl = document.getElementById('project-count');
-  const grid = document.getElementById('projects-grid');
-  const filterBar = document.getElementById('filter-bar');
-
+  const roadmapCountEl = document.getElementById('roadmap-count');
   if (countEl) countEl.textContent = String(PROJECTS.length);
-  if (grid && filterBar) initFilters(filterBar, grid);
+  if (roadmapCountEl) roadmapCountEl.textContent = String(ROADMAP.length);
+
+  const openModal = initProjectModal();
+  initProjectsSection(openModal);
+  initRoadmap();
+  initServices();
+  initFaq();
+  initContactActions();
   initMobileMenu();
   initThemeToggle();
+  initScrollEnhancements();
 });
