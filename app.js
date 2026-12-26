@@ -29,7 +29,7 @@ const PROJECTS = [
       'Ringan dan langsung bisa dibuka dari browser HP tanpa instalasi.',
     ],
     stack: ['JavaScript', 'Web Audio'],
-    liveUrl: 'https://iqro-play.vercel.app',
+    liveUrl: 'https://iqro-play.kansolab.dev/',
     repoUrl: 'https://github.com/YuukiYeager/iqro-play',
   },
   {
@@ -43,7 +43,7 @@ const PROJECTS = [
       'Latihan soal bertahap untuk menguji pemahaman tata bahasa Arab.',
     ],
     stack: ['TypeScript', 'Web App'],
-    liveUrl: 'https://nahwu-lab.vercel.app',
+    liveUrl: 'https://nahwu.kansolab.dev/',
     repoUrl: 'https://github.com/YuukiYeager/nahwu-lab',
   },
   {
@@ -57,7 +57,7 @@ const PROJECTS = [
       'Antarmuka bersih dengan fokus keterbacaan tinggi di layar seluler.',
     ],
     stack: ['TypeScript', 'Web App'],
-    liveUrl: 'https://manasik-kit.vercel.app',
+    liveUrl: 'https://manasik-kit.kansolab.dev/',
     repoUrl: 'https://github.com/YuukiYeager/manasik-kit',
   },
   {
@@ -71,7 +71,7 @@ const PROJECTS = [
       'Desain bebas distraksi untuk fokus penuh pada ritme mengetik.',
     ],
     stack: ['TypeScript', 'Web App'],
-    liveUrl: 'https://poly-type-delta.vercel.app',
+    liveUrl: 'https://poly-type.kansolab.dev/',
     repoUrl: 'https://github.com/YuukiYeager/poly-type',
   },
   {
@@ -85,7 +85,7 @@ const PROJECTS = [
       'Backend API cepat dengan FastAPI & Python.',
     ],
     stack: ['JavaScript', 'FastAPI', 'Python', 'FFmpeg'],
-    liveUrl: 'https://my-tool-pink.vercel.app',
+    liveUrl: 'https://api.kansolab.dev/#dashboard',
     repoUrl: 'https://github.com/YuukiYeager/my-tool-',
   },
   {
@@ -99,7 +99,7 @@ const PROJECTS = [
       'Struktur katalog bersih agar aset mudah ditemukan kembali.',
     ],
     stack: ['TypeScript', 'Web App'],
-    liveUrl: 'https://edit-stash.vercel.app',
+    liveUrl: 'https://edit-stash.kansolab.dev/',
     repoUrl: 'https://github.com/YuukiYeager/edit-stash',
   },
 ];
@@ -630,24 +630,38 @@ function initScrollEnhancements() {
 
   const onScroll = () => {
     const scrollTop = window.scrollY;
-    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    if (progress && docHeight > 0) {
-      progress.style.width = `${Math.min(100, (scrollTop / docHeight) * 100)}%`;
+    const viewportHeight = window.innerHeight;
+    const docHeight = document.documentElement.scrollHeight;
+    const maxScroll = docHeight - viewportHeight;
+    if (progress && maxScroll > 0) {
+      progress.style.width = `${Math.min(100, (scrollTop / maxScroll) * 100)}%`;
     }
     if (backToTop) {
       backToTop.classList.toggle('is-visible', scrollTop > 420);
     }
 
     let currentId = '';
-    for (const section of sections) {
-      if (scrollTop >= section.offsetTop - 130) {
-        currentId = `#${section.id}`;
+    if (sections.length > 0 && scrollTop + viewportHeight >= docHeight - 60) {
+      currentId = `#${sections[sections.length - 1].id}`;
+    } else {
+      for (const section of sections) {
+        if (scrollTop >= section.offsetTop - 160) {
+          currentId = `#${section.id}`;
+        }
       }
     }
     for (const link of navLinks) {
       link.classList.toggle('is-active', link.getAttribute('href') === currentId);
     }
   };
+
+  for (const link of navLinks) {
+    link.addEventListener('click', () => {
+      for (const item of navLinks) {
+        item.classList.toggle('is-active', item === link);
+      }
+    });
+  }
 
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
